@@ -1,0 +1,22 @@
+@namespace hoge.sample.asp.webforms.Components.Pages.About
+
+@page "/About"
+@using Microsoft.Extensions.Logging
+
+<main aria-labelledby="title">
+    <h2 id="title">@Title</h2>
+    <h3>Your application description page.</h3>
+    <p>Use this area to provide additional information.</p>
+</main>
+
+@code {
+    [Inject]
+    private ILogger<About> Logger { get; set; } = default!;
+
+    private string Title { get; set; } = "About";
+
+    protected override void OnInitialized()
+    {
+        Logger.LogInformation("About page loaded");
+    }
+}
